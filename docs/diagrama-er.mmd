@@ -1,0 +1,36 @@
+erDiagram
+    USUARIOS {
+        uuid id PK
+        varchar nome
+        varchar email UK
+        varchar senha
+        timestamptz criado_em
+    }
+    TUTORES {
+        uuid id PK
+        varchar nome
+        text cpf_criptografado
+        varchar telefone
+        varchar email
+        varchar endereco
+        timestamptz criado_em
+    }
+    PETS {
+        uuid id PK
+        uuid tutor_id FK
+        varchar nome
+        varchar especie
+        varchar raca
+        integer idade
+        timestamptz criado_em
+    }
+    AGENDAMENTOS {
+        uuid id PK
+        uuid pet_id FK
+        timestamptz data_agendamento
+        varchar motivo
+        varchar status
+        timestamptz criado_em
+    }
+    TUTORES ||--o{ PETS : "possui"
+    PETS ||--o{ AGENDAMENTOS : "recebe"
